@@ -1,4 +1,4 @@
-import { urlFor } from "./UrlBuilder";
+import { sanityImage } from "./UrlBuilder";
 
 export const siteUrl = "https://inzajeano.com";
 export const siteName = "Inzajeano Latif";
@@ -27,7 +27,7 @@ export function pageMetadata({ title, path, description, image }) {
   const canonical = canonicalPath(path);
   const socialTitle = `${title} | ${siteName}`;
   const socialImage = image?.asset && {
-    url: urlFor(image).width(1200).fit("max").url(),
+    url: sanityImage(image).width(1200).url(),
     alt: image.alt || title,
   };
   return {

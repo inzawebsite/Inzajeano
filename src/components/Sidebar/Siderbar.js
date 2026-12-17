@@ -59,7 +59,7 @@ export default function Sidebar({ swiperRef }) {
     : pathname.startsWith("/commission/") ? "commissions" : null;
   const [open, setOpen] = useState(false);
   const [expandedGroup, setExpandedGroup] = useState(activeGroup);
-  const { slider, imageNumber, totalNumber, setImageNumber, setSlider, info, setInfo } = useGlobalStore();
+  const { slider, imageNumber, totalNumber, setSlider, info, setInfo } = useGlobalStore();
   const infoLabel = activeGroup === "projects" ? "Project info" : "Commission info";
   const infoStyle = info ? "opacity-100" : "opacity-60";
 
@@ -159,14 +159,14 @@ export default function Sidebar({ swiperRef }) {
               <p className="hidden sm:hidden lg:inline-block text-xs select-none">
                 <span
                   className="cursor-pointer"
-                  onClick={() => { if (slider && swiperRef?.current) handlePrev(swiperRef, setImageNumber); }}
+                  onClick={() => { if (slider && swiperRef?.current) handlePrev(swiperRef); }}
                 >
                   {"<"}
                 </span>
                 {`${imageNumber} of ${totalNumber}`}
                 <span
                   className="cursor-pointer"
-                  onClick={() => { if (slider && swiperRef?.current) handleNext(swiperRef, setImageNumber); }}
+                  onClick={() => { if (slider && swiperRef?.current) handleNext(swiperRef); }}
                 >
                   {">"}
                 </span>

@@ -1,5 +1,5 @@
 "use client";
-import { imageAlt, responsiveImage, urlFor } from "../../../utils/UrlBuilder";
+import { imageAlt, responsiveImage, sanityImage } from "../../../utils/UrlBuilder";
 import usePDFStore from "../../../Store/PDFStore";
 import { useRef, useState } from "react";
 import { X } from "lucide-react";
@@ -9,14 +9,15 @@ const ImageItem = ({ img, index, pdf, portfolioImages }) => {
   const { addImage, images, removeImage } = usePDFStore();
 
   const [open, setOpen] = useState(false);
+  const pdfImage = pdf ? sanityImage(img).width(1600).url() : null;
 
   const handleClick = async () => {
     if (!pdf) return;
 
-    if (images.includes(urlFor(img).url())) {
-      removeImage(urlFor(img).url());
+    if (images.includes(pdfImage)) {
+      removeImage(pdfImage);
     } else {
-      addImage(urlFor(img).url());
+      addImage(pdfImage);
     }
   };
 
@@ -52,7 +53,6 @@ const ImageItem = ({ img, index, pdf, portfolioImages }) => {
             <SliderWrapper 
             grid={true}
               index={index}
-              open={true}
               swiperRef={swiperRef}
               portfolioImages={portfolioImages}
             />
@@ -61,7 +61,7 @@ const ImageItem = ({ img, index, pdf, portfolioImages }) => {
       )}
       <img
         className="h-[200px] object-cover"
-        style={{ opacity: images.includes(urlFor(img).url()) ? 0.4 : 1 }}
+        style={{ opacity: images.includes(pdfImage) ? 0.4 : 1 }}
         {...responsiveImage(img, [240, 400, 640, 960], "(max-width: 640px) 85vw, 360px")}
         alt={imageAlt(img)}
         loading="lazy"
