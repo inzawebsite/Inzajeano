@@ -1,5 +1,5 @@
 "use client";
-import { urlFor } from "../../../utils/UrlBuilder";
+import { imageAlt, responsiveImage, urlFor } from "../../../utils/UrlBuilder";
 import usePDFStore from "../../../Store/PDFStore";
 import { useRef, useState } from "react";
 import { X } from "lucide-react";
@@ -62,7 +62,9 @@ const ImageItem = ({ img, index, pdf, portfolioImages }) => {
       <img
         className="h-[200px] object-cover"
         style={{ opacity: images.includes(urlFor(img).url()) ? 0.4 : 1 }}
-        src={urlFor(img).url()}
+        {...responsiveImage(img, [240, 400, 640, 960], "(max-width: 640px) 85vw, 360px")}
+        alt={imageAlt(img)}
+        loading="lazy"
       />
     </div>
   );

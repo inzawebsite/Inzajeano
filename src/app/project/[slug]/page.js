@@ -1,20 +1,20 @@
 import ProjectPage from "@/components/Project/ProjectPage";
-import Head from "next/head";
-import { fetchData } from "../../../../utils/fetchData";
+import { notFound } from "next/navigation";
+import { getStory } from "../../../../utils/fetchData";
+import { storyMetadata } from "../../../../utils/seo";
 
-const page = async ({ params }) => {
-  const projectDataQurey = `https://30bohj8a.api.sanity.io/v2022-03-07/data/query/production?query=*%5B_type+%3D%3D+%22project%22+%26%26+slug.current+%3D%3D+%22${params.slug}%22%5D%5B0%5D%0A`;
+export async function generateMetadata({ params }) {
+  const story = await getStory("project", params.slug);
+  if (!story) notFound();
+  return storyMetadata(story, "project", params.slug);
+}
 
-  let projectData = await fetchData(projectDataQurey);
-
+export default async function Page({ params }) {
+  const story = await getStory("project", params.slug);
+  if (!story) notFound();
   return (
     <div>
-      <ProjectPage
-        projectData={projectData}
-        portfolioImages={projectData.images}
-      />
+      <ProjectPage projectData={story} portfolioImages={story.images} />
     </div>
   );
-};
-
-export default page;
+}

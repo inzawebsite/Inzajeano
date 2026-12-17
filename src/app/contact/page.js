@@ -1,11 +1,15 @@
 import ContactApp from "@/components/Contact/ContactApp";
-import React from "react";
 import { fetchData } from "../../../utils/fetchData";
+import { pageMetadata } from "../../../utils/seo";
+
+export const metadata = pageMetadata({
+  title: "Contact",
+  path: "/contact",
+  description: "Contact Inzajeano Latif about photography commissions, prints, workshops and artist talks.",
+});
 
 const page = async () => {
-  const contactQurey = `https://30bohj8a.api.sanity.io/v2022-03-07/data/query/production?query=*%5B_type+%3D%3D+%22contact%22%5D%5B0%5D`;
-
-  let contactData = await fetchData(contactQurey);
+  const contactData = await fetchData('*[_type == "contact"][0]');
 
   return (
     <div>

@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { urlFor } from "../../../utils/UrlBuilder";
+import { imageAlt, responsiveImage } from "../../../utils/UrlBuilder";
 import { PortableText } from "next-sanity";
 import { portableTextComponents } from "../../../utils/portableTextConfig";
 
@@ -14,7 +14,9 @@ const ContactPage = ({ contactData }) => {
             <img
               key={index}
               className=" lg:h-[200px]"
-              src={urlFor(img).url()}
+              {...responsiveImage(img, [240, 480, 768, 1100], "(min-width: 1024px) 320px, 100vw")}
+              alt={imageAlt(img)}
+              loading={index === 0 ? "eager" : "lazy"}
             />
           ))}
       </div>

@@ -1,23 +1,31 @@
 import "./globals.css";
+import NavigationProvider from "@/components/Sidebar/NavigationProvider";
+import { getSiteInfo } from "../../utils/fetchData";
+import { siteDescription, siteName, siteUrl } from "../../utils/seo";
+
+export async function generateMetadata() {
+  const { settings } = await getSiteInfo();
+  const name = settings?.siteTitle?.replace(/\s+/g, " ").trim() || siteName;
+  const description = settings?.siteDescription?.trim();
+  return {
+    metadataBase: new URL(siteUrl),
+    title: { default: name, template: `%s | ${name}` },
+    description: description && description.toLowerCase() !== "portfolio" ? description : siteDescription,
+    ...(process.env.VERCEL_ENV === "preview" && { robots: { index: false, follow: false } }),
+  };
+}
 
 export default async function RootLayout({ children }) {
-  let seo = await fetch(
-    `https://30bohj8a.api.sanity.io/v2022-03-07/data/query/production?query=*%5B_type+%3D%3D+%22portfolio%22%5D%5B0%5D%7B%0A++siteTitle%2C%0A++++siteDescription%2CsiteKeywords%0A%7D`
-  );
-
-  seo = await seo.json();
-
-  seo = seo.result;
-
-
+  const { projects, commissions } = await getSiteInfo();
+  const links = {
+    projects: projects.map(({ title, slug }) => ({ title, slug })),
+    commissions: commissions.map(({ title, slug }) => ({ title, slug })),
+  };
   return (
     <html lang="en">
-      <head>
-        <title>{seo.siteTitle}</title>
-        <meta name="description" content={seo.siteDescription} />
-        <meta name="keywords" content={seo.siteKeywords} />
-      </head>
-      <body>{children}</body>
+      <body>
+        <NavigationProvider links={links}>{children}</NavigationProvider>
+      </body>
     </html>
   );
 }

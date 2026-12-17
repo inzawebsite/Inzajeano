@@ -1,11 +1,15 @@
 import ContactApp from "@/components/Contact/ContactApp";
-import React from "react";
 import { fetchData } from "../../../utils/fetchData";
+import { pageMetadata } from "../../../utils/seo";
+
+export const metadata = pageMetadata({
+  title: "Biography",
+  path: "/biography",
+  description: "About Inzajeano Latif, documentary photographer and educator with roots in Bradford and Tottenham.",
+});
 
 const page = async () => {
-  const bioQurey = `https://30bohj8a.api.sanity.io/v2022-03-07/data/query/production?query=*%5B_type+%3D%3D+%22bio%22%5D%5B0%5D`;
-
-  let contactData = await fetchData(bioQurey);
+  const contactData = await fetchData('*[_type == "bio"][0]');
 
   return (
     <div>

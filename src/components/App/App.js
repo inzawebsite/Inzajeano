@@ -7,7 +7,7 @@ import useGlobalStore from "../../../Store/Store";
 import GridImages from "../GridImages/GridImages";
 import { AnimatePresence } from "framer-motion";
 
-const App = ({ portfolioImages, projectsName, audioProjects }) => {
+const App = ({ portfolioImages }) => {
   const swiperRef = useRef(null);
 
   const { slider, setSlider } = useGlobalStore();
@@ -18,12 +18,8 @@ const App = ({ portfolioImages, projectsName, audioProjects }) => {
 
   return (
     <div className="h-[100svh]  w-full overflow-hidden flex flex-col lg:flex-row xl:flex-row ">
-      <Siderbar
-        audioProjects={audioProjects}
-        swiperRef={swiperRef}
-        projectsName={projectsName}
-      />
-      {slider && (
+      <Siderbar swiperRef={swiperRef} />
+      {slider && portfolioImages.length > 0 && (
         <SliderWrapper
           swiperRef={swiperRef}
           portfolioImages={portfolioImages}

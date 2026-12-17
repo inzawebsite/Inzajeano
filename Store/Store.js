@@ -7,8 +7,6 @@ const useGlobalStore = create((set) => ({
   info: false,
   showProjects: false,
   showComs: false,
-  links: [],
-  setLinks: (value) => set({ links: value }),
   setShowProjects: (value) => set({ showProjects: value }),
   setShowComs: (value) => set({ showComs: value }),
   setSlider: (value) => set({ slider: value }),

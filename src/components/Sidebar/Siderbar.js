@@ -13,7 +13,7 @@ import {
   ReceiptEuroIcon,
   X,
 } from "lucide-react";
-import { fetchData } from "../../../utils/fetchData";
+import { useNavigation } from "./NavigationProvider";
 
 const Siderbar = ({ swiperRef }) => {
   const {
@@ -21,10 +21,9 @@ const Siderbar = ({ swiperRef }) => {
     setShowProjects,
     setShowComs,
     showComs,
-    links,
-    setLinks,
   } = useGlobalStore();
 
+  const links = useNavigation();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [showCom, setShowCom] = useState(false);
@@ -33,27 +32,14 @@ const Siderbar = ({ swiperRef }) => {
   const [isWideScreen, setIsWideScreen] = useState(true);
 
   useEffect(() => {
-    const fetch = async () => {
-
-      
     if (pathname.includes("/project")) {
       setShowProjects(true);
       setShowComs(false);
     } else if (pathname.includes("/commission")) {
       setShowComs(true);
       setShowProjects(false);
-    } 
-
-      const qurey =
-        "https://30bohj8a.api.sanity.io/v2022-03-07/data/query/production?query=%7B%0A++%22projects%22%3A+*%5B_type+%3D%3D+%22project%22%5D+%7C+order%28orderRank+asc%29+%7B%0A++++title%2C%0A++++slug%0A++%7D%2C%0A++%22commissions%22%3A+*%5B_type+%3D%3D+%22commission%22%5D+%7C+order%28orderRank+asc%29+%7B%0A++++title%2C%0A++++slug%0A++%7D%0A%7D%0A";
-
-      const data = await fetchData(qurey);
-
-      setLinks(data);
-    };
-
-    fetch();
-  }, []);
+    }
+  }, [pathname, setShowProjects, setShowComs]);
 
   useEffect(() => {
 
