@@ -5,7 +5,7 @@ import SliderWrapper from "../App/SliderWrapper";
 import useGlobalStore from "../../../Store/Store";
 import { AnimatePresence, motion } from "framer-motion";
 import GridImages from "../GridImages/GridImages";
-import { PortableText } from "next-sanity";
+import { PortableText } from "@portabletext/react";
 import Head from "next/head";
 import { portableTextComponents } from "../../../utils/portableTextConfig";
 

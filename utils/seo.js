@@ -6,14 +6,25 @@ export const siteDescription = "Documentary photography, portraiture and editori
 
 export function isPreviewDeployment() {
   const context = process.env.CONTEXT;
-  return process.env.VERCEL_ENV === "preview" || context === "deploy-preview" || context === "branch-deploy";
+  const cloudflareBranch = process.env.CF_PAGES_BRANCH;
+  return (
+    process.env.VERCEL_ENV === "preview" ||
+    context === "deploy-preview" ||
+    context === "branch-deploy" ||
+    Boolean(cloudflareBranch && cloudflareBranch !== "main")
+  );
 }
 
 export function storyPath(section, slug) {
   return `/${section}/${encodeURIComponent(slug)}`;
 }
 
+export function canonicalPath(path) {
+  return path.endsWith("/") ? path : `${path}/`;
+}
+
 export function pageMetadata({ title, path, description, image }) {
+  const canonical = canonicalPath(path);
   const socialTitle = `${title} | ${siteName}`;
   const socialImage = image?.asset && {
     url: urlFor(image).width(1200).fit("max").url(),
@@ -22,11 +33,11 @@ export function pageMetadata({ title, path, description, image }) {
   return {
     title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical },
     openGraph: {
       title: socialTitle,
       description,
-      url: path,
+      url: canonical,
       siteName,
       type: "website",
       locale: "en_GB",
@@ -41,7 +52,7 @@ export function pageMetadata({ title, path, description, image }) {
   };
 }
 
-export function storyMetadata(story, section, slug) {
+export function storyMetadata(story, section) {
   const text = (Array.isArray(story.info) ? story.info : [])
     .flatMap((block) => (block._type === "block" ? block.children || [] : []))
     .map(({ text }) => text)
@@ -54,7 +65,7 @@ export function storyMetadata(story, section, slug) {
     : text;
   return pageMetadata({
     title: story.title,
-    path: storyPath(section, slug),
+    path: storyPath(section, story.slug.current),
     description: description || `${story.title}, a photography ${section === "commission" ? "commission" : "project"} by ${siteName}.`,
     image: story.images?.find((image) => image?.asset),
   });

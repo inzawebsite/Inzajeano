@@ -2,7 +2,7 @@
 
 import React from "react";
 import { imageAlt, responsiveImage } from "../../../utils/UrlBuilder";
-import { PortableText } from "next-sanity";
+import { PortableText } from "@portabletext/react";
 import { portableTextComponents } from "../../../utils/portableTextConfig";
 
 const ContactPage = ({ contactData }) => {

@@ -28,6 +28,8 @@ export function getSiteInfo() {
   }`);
 }
 
-export function getStory(type, slug) {
+export function getStory(type, routeSlug) {
+  // Next.js 14 encodes App Router params during prerendering.
+  const slug = decodeURIComponent(routeSlug);
   return fetchData("*[_type == $type && slug.current == $slug][0]", { type, slug });
 }

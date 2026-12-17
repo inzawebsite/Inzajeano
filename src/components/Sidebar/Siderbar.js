@@ -54,7 +54,7 @@ const mainLinks = [
 
 export default function Sidebar({ swiperRef }) {
   const { projects, commissions } = useNavigation();
-  const pathname = usePathname();
+  const pathname = usePathname().replace(/\/$/, "") || "/";
   const activeGroup = pathname.startsWith("/project/") ? "projects"
     : pathname.startsWith("/commission/") ? "commissions" : null;
   const [open, setOpen] = useState(false);

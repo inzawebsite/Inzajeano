@@ -1,6 +1,6 @@
 "use client";
 
-import { PortableText } from "next-sanity";
+import { PortableText } from "@portabletext/react";
 import React, { Suspense } from "react";
 import GridImages from "../GridImages/GridImages";
 import { portableTextComponents } from "../../../utils/portableTextConfig";
