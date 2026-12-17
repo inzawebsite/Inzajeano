@@ -4,6 +4,11 @@ export const siteUrl = "https://inzajeano.com";
 export const siteName = "Inzajeano Latif";
 export const siteDescription = "Documentary photography, portraiture and editorial commissions by Inzajeano Latif.";
 
+export function isPreviewDeployment() {
+  const context = process.env.CONTEXT;
+  return process.env.VERCEL_ENV === "preview" || context === "deploy-preview" || context === "branch-deploy";
+}
+
 export function storyPath(section, slug) {
   return `/${section}/${encodeURIComponent(slug)}`;
 }

@@ -1,7 +1,7 @@
 import "./globals.css";
 import NavigationProvider from "@/components/Sidebar/NavigationProvider";
 import { getSiteInfo } from "../../utils/fetchData";
-import { siteDescription, siteName, siteUrl } from "../../utils/seo";
+import { isPreviewDeployment, siteDescription, siteName, siteUrl } from "../../utils/seo";
 
 export async function generateMetadata() {
   const { settings } = await getSiteInfo();
@@ -11,7 +11,7 @@ export async function generateMetadata() {
     metadataBase: new URL(siteUrl),
     title: { default: name, template: `%s | ${name}` },
     description: description && description.toLowerCase() !== "portfolio" ? description : siteDescription,
-    ...(process.env.VERCEL_ENV === "preview" && { robots: { index: false, follow: false } }),
+    ...(isPreviewDeployment() && { robots: { index: false, follow: false } }),
   };
 }
 

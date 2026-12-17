@@ -1,7 +1,7 @@
-import { siteUrl } from "../../utils/seo";
+import { isPreviewDeployment, siteUrl } from "../../utils/seo";
 
 export default function robots() {
-  if (process.env.VERCEL_ENV === "preview") {
+  if (isPreviewDeployment()) {
     return { rules: { userAgent: "*", disallow: "/" } };
   }
   return {
