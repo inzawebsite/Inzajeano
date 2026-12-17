@@ -1,329 +1,197 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import useGlobalStore from "../../../Store/Store";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { handleNext, handlePrev } from "../../../utils/SliderUtils";
 import { usePathname } from "next/navigation";
-import {
-  LayoutGrid,
-  Menu,
-  Presentation,
-  ReceiptEuroIcon,
-  X,
-} from "lucide-react";
+import { LayoutGrid, Menu, Presentation, X } from "lucide-react";
+import useGlobalStore from "../../../Store/Store";
+import { handleNext, handlePrev } from "../../../utils/SliderUtils";
 import { useNavigation } from "./NavigationProvider";
 
-const Siderbar = ({ swiperRef }) => {
-  const {
-    showProjects,
-    setShowProjects,
-    setShowComs,
-    showComs,
-  } = useGlobalStore();
+function linkStyle(active) {
+  return active ? "text-[#000000] opacity-100" : "hover:opacity-100 hover:text-[#000000] opacity-60";
+}
 
-  const links = useNavigation();
+function SeriesLinks({ id, label, prefix, items, expanded, pathname, onToggle }) {
+  return (
+    <>
+      <button
+        type="button"
+        aria-controls={id}
+        aria-expanded={expanded}
+        className={`${linkStyle(pathname.startsWith(prefix + "/"))} text-left duration-500 cursor-pointer transition-all text-xs`}
+        onClick={onToggle}
+      >
+        {label}
+      </button>
+      <div id={id} className={`${expanded ? "flex" : "hidden"} gap-1 flex-col pl-5`}>
+        {items.map(({ slug, title }) => {
+          const href = `${prefix}/${encodeURIComponent(slug.current)}`;
+          const active = pathname === href || pathname === `${prefix}/${slug.current}`;
+          return (
+            <Link
+              key={slug.current}
+              href={href}
+              prefetch={false}
+              aria-current={active ? "page" : undefined}
+              className={`${linkStyle(active)} duration-500 whitespace-pre-wrap cursor-pointer transition-all text-xs`}
+            >
+              <span>/ </span>
+              {title}
+            </Link>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+
+const mainLinks = [
+  ["/journal", "Journal"],
+  ["/contact", "Contact"],
+  ["/biography", "Biography"],
+];
+
+export default function Sidebar({ swiperRef }) {
+  const { projects, commissions } = useNavigation();
   const pathname = usePathname();
+  const activeGroup = pathname.startsWith("/project/") ? "projects"
+    : pathname.startsWith("/commission/") ? "commissions" : null;
   const [open, setOpen] = useState(false);
-  const [showCom, setShowCom] = useState(false);
-  const [show, setShow] = useState(false);
-
-  const [isWideScreen, setIsWideScreen] = useState(true);
-
-  useEffect(() => {
-    if (pathname.includes("/project")) {
-      setShowProjects(true);
-      setShowComs(false);
-    } else if (pathname.includes("/commission")) {
-      setShowComs(true);
-      setShowProjects(false);
-    }
-  }, [pathname, setShowProjects, setShowComs]);
+  const [expandedGroup, setExpandedGroup] = useState(activeGroup);
+  const { slider, imageNumber, totalNumber, setImageNumber, setSlider, info, setInfo } = useGlobalStore();
+  const infoLabel = activeGroup === "projects" ? "Project info" : "Commission info";
+  const infoStyle = info ? "opacity-100" : "opacity-60";
 
   useEffect(() => {
+    setOpen(false);
+    setExpandedGroup(activeGroup);
+    setInfo(false);
+  }, [pathname, activeGroup, setInfo]);
 
-
-    setIsWideScreen(window.innerWidth > 1024);
-    if (
-      pathname === "/" ||
-      pathname.includes("/project") ||
-      pathname.includes("/audiovisual")
-    ) {
-      setShow(true);
-    } else {
-      setShow(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    const handleResize = () => {
-      setIsWideScreen(window.innerWidth > 1024);
-    };
-
-    window.addEventListener("resize", handleResize);
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
-  }, []);
-
-  useEffect(() => {
-    setOpen(isWideScreen);
-  }, [isWideScreen]);
-
-  const {
-    slider,
-    imageNumber,
-    totalNumber,
-    setImageNumber,
-    setSlider,
-    info,
-    setInfo,
-  } = useGlobalStore();
+  function toggleGroup(group) {
+    setExpandedGroup((current) => current === group ? null : group);
+  }
 
   return (
-    <motion.div className=" p-2 md:p-2 lg:p-7 lg:pt-[1.9rem] sm:w-screen whitespace-nowrap md:w-screen lg:max-w-[200px]">
-      <div className="flex flex-row justify-between  w-full">
-        <a
-          href={"/"}
-          className="text-lg hover-underline-animation whitespace-nowrap cursor-progress"
-        >
+    <div className="p-2 md:p-2 lg:p-7 lg:pt-[1.9rem] sm:w-screen whitespace-nowrap md:w-screen lg:max-w-[200px]">
+      <div className="flex flex-row justify-between w-full">
+        <Link href="/" className="text-lg hover-underline-animation whitespace-nowrap">
           <span className="font-semibold opacity-80">Inzajeano</span>
-          <span className="opacity-80 "> Latif</span>
-        </a>
-        <div onClick={() => setOpen(!open)} className="block lg:hidden">
+          <span className="opacity-80"> Latif</span>
+        </Link>
+        <button
+          type="button"
+          className="block lg:hidden"
+          aria-label="Menu"
+          aria-expanded={open}
+          aria-controls="sidebar-navigation"
+          onClick={() => setOpen(!open)}
+        >
           {open ? <X /> : <Menu />}
-        </div>
+        </button>
+      </div>
+      <div className="flex flex-row mt-3 gap-3 items-center lg:hidden">
+        <button
+          type="button"
+          className="cursor-pointer"
+          aria-label={slider ? "Show image grid" : "Show slideshow"}
+          onClick={() => setSlider(!slider)}
+        >
+          {slider ? <LayoutGrid size={20} color="#808080" /> : <Presentation size={20} color="#808080" />}
+        </button>
+        {activeGroup && (
+          <button
+            type="button"
+            onClick={() => setInfo(!info)}
+            className={`${infoStyle} text-sm underline transition-all cursor-pointer duration-500 hover:opacity-100`}
+          >
+            {infoLabel}
+          </button>
+        )}
       </div>
       <div
-        className="cursor-pointer flex flex-row mt-3 gap-3 items-center lg:hidden"
-        onClick={() => setSlider(!slider)}
+        id="sidebar-navigation"
+        className={`${open ? "flex" : "hidden"} lg:flex flex-col h-full py-5 md:py-5 lg:pt-10 lg:pb-6 justify-between`}
       >
-        {slider ? (
-          <LayoutGrid size={20} color="#808080" />
-        ) : (
-          <Presentation size={20} color="#808080" />
-        )}
-        {pathname.includes("/project") && (
-          <div
-            onClick={() => setInfo(!info)}
-            className={`${
-              info ? "opacity-100" : "opacity-60"
-            } text-sm underline transition-all cursor-pointer duration-500 hover:opacity-100 `}
+        <nav className="flex gap-1 flex-col" aria-label="Main navigation">
+          <Link
+            className={`${linkStyle(pathname === "/")} duration-500 transition-all text-xs`}
+            href="/"
+            aria-current={pathname === "/" ? "page" : undefined}
           >
-            Project info
+            Portfolio
+          </Link>
+          <SeriesLinks
+            id="sidebar-projects"
+            label="Projects"
+            prefix="/project"
+            items={projects}
+            expanded={expandedGroup === "projects"}
+            pathname={pathname}
+            onToggle={() => toggleGroup("projects")}
+          />
+          <SeriesLinks
+            id="sidebar-commissions"
+            label="Commissions"
+            prefix="/commission"
+            items={commissions}
+            expanded={expandedGroup === "commissions"}
+            pathname={pathname}
+            onToggle={() => toggleGroup("commissions")}
+          />
+          <div className="flex-col gap-1 flex">
+            {mainLinks.map(([href, label]) => (
+              <Link
+                key={href}
+                href={href}
+                aria-current={pathname === href ? "page" : undefined}
+                className={`${linkStyle(pathname === href)} duration-500 cursor-pointer transition-all text-xs`}
+              >
+                {label}
+              </Link>
+            ))}
           </div>
-        )}
-        {pathname.includes("/commission") && (
-          <div
-            onClick={() => setInfo(!info)}
-            className={`${
-              info ? "opacity-100" : "opacity-60"
-            } text-sm underline transition-all cursor-pointer duration-500 hover:opacity-100 `}
-          >
-            Commission info
+        </nav>
+        {(pathname === "/" || activeGroup) && (
+          <div className="flex flex-col w-full">
+            <div className="flex-row justify-between flex">
+              <p className="hidden sm:hidden lg:inline-block text-xs select-none">
+                <span
+                  className="cursor-pointer"
+                  onClick={() => { if (slider && swiperRef?.current) handlePrev(swiperRef, setImageNumber); }}
+                >
+                  {"<"}
+                </span>
+                {`${imageNumber} of ${totalNumber}`}
+                <span
+                  className="cursor-pointer"
+                  onClick={() => { if (slider && swiperRef?.current) handleNext(swiperRef, setImageNumber); }}
+                >
+                  {">"}
+                </span>
+              </p>
+              <button
+                type="button"
+                className="cursor-pointer lg:inline-block hidden"
+                aria-label={slider ? "Show image grid" : "Show slideshow"}
+                onClick={() => setSlider(!slider)}
+              >
+                {slider ? <LayoutGrid size={15} color="#808080" /> : <Presentation size={15} color="#808080" />}
+              </button>
+            </div>
+            {activeGroup && (
+              <button
+                type="button"
+                onClick={() => setInfo(!info)}
+                className={`${infoStyle} text-left text-xs lg:inline-block hidden underline transition-all cursor-pointer duration-500 hover:opacity-100`}
+              >
+                {infoLabel}
+              </button>
+            )}
           </div>
         )}
       </div>
-      <AnimatePresence mode="popLayout">
-        {open && (
-          <motion.div className="flex flex-col h-full py-5 md:py-5 lg:pt-10 lg:pb-6 justify-between ">
-            <div className="flex gap-1 flex-col ">
-              <a
-                className={`${
-                  pathname === "/"
-                    ? "text-[#000000] opacity-100"
-                    : "hover:opacity-100 hover:text-[#000000] opacity-60"
-                }   duration-500  transition-all text-xs`}
-                href="/"
-              >
-                Portfolio
-              </a>
-              <p
-                className={`${
-                  pathname.includes("/project")
-                    ? "text-[#000000] opacity-100"
-                    : "hover:opacity-100 hover:text-[#000000] opacity-60"
-                }   duration-500  cursor-pointer transition-all text-xs`}
-                onClick={() => {
-                  setShowProjects(!showProjects);
-                  setShowComs(false);
-                }}
-              >
-                Projects
-              </p>
-
-              <AnimatePresence mode="popLayout">
-                {showProjects && (
-                  <motion.div
-                    initial={{ opacity: 0, transformOrigin: "top" }}
-                    animate={{ opacity: 1, transformOrigin: "top" }}
-                    exit={{ opacity: 0, transformOrigin: "top" }}
-                    transition={{ type: "smooth" }}
-                    className="flex  gap-1 flex-col pl-5"
-                  >
-                    {links?.projects &&
-                      links.projects.map((project, index) => (
-                        <a
-                          key={index}
-                          className={`${
-                            pathname === `/project/${project.slug.current}`
-                              ? "text-[#000000] opacity-100"
-                              : "hover:opacity-100 hover:text-[#000000] opacity-60"
-                          }   duration-500 whitespace-pre-wrap  cursor-pointer transition-all text-xs`}
-                          href={`/project/${project.slug.current}`}
-                        >
-                          <span>/ </span>
-                          {project.title}
-                        </a>
-                      ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-
-              <motion.div className="flex flex-col gap-1" layout>
-                <p
-                  className={`${
-                    pathname.includes("/commission")
-                      ? "text-[#000000] opacity-100"
-                      : "hover:opacity-100 hover:text-[#000000] opacity-60"
-                  }   duration-500  cursor-pointer transition-all text-xs`}
-                  onClick={() => {
-                    setShowComs(!showComs);
-                    setShowProjects(false);
-                  }}
-                >
-                  Commissions
-                </p>
-              </motion.div>
-              <AnimatePresence mode="popLayout">
-                {showComs && (
-                  <motion.div
-                    initial={{ opacity: 0, transformOrigin: "top" }}
-                    animate={{ opacity: 1, transformOrigin: "top" }}
-                    exit={{ opacity: 0, transformOrigin: "top" }}
-                    transition={{ type: "smooth" }}
-                    className="flex gap-1 flex-col pl-5"
-                  >
-                    {links.commissions &&
-                      links.commissions.map((project, index) => (
-                        <a
-                          key={index}
-                          className={`${
-                            pathname === `/commission/${project.slug.current}`
-                              ? "text-[#000000] opacity-100"
-                              : "hover:opacity-100 hover:text-[#000000] opacity-60"
-                          }   duration-500 whitespace-pre-wrap  cursor-pointer transition-all text-xs`}
-                          href={`/commission/${project.slug.current}`}
-                        >
-                          <span>/ </span>
-                          {project.title}
-                        </a>
-                      ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-
-              <motion.div className="flex-col gap-1 flex" layout>
-                <a
-                  className={`${
-                    pathname.includes("/journel")
-                      ? "text-[#000000] opacity-100"
-                      : "hover:opacity-100 hover:text-[#000000] opacity-60"
-                  }   duration-500  cursor-pointer transition-all text-xs`}
-                  href="/journel"
-                >
-                  Journal
-                </a>
-                <a
-                  className={`${
-                    pathname === "/contact"
-                      ? "text-[#000000] opacity-100"
-                      : "hover:opacity-100 hover:text-[#000000] opacity-60"
-                  }   duration-500  cursor-pointer transition-all text-xs`}
-                  href="/contact"
-                >
-                  Contact
-                </a>
-                <a
-                  className={`${
-                    pathname === "/biography"
-                      ? "text-[#000000] opacity-100"
-                      : "hover:opacity-100 hover:text-[#000000] opacity-60"
-                  }   duration-500  cursor-pointer transition-all text-xs`}
-                  href="/biography"
-                >
-                  Biography
-                </a>
-              </motion.div>
-            </div>
-            {(pathname === "/" ||
-              pathname.includes("/commission") ||
-              pathname.includes("/project")) && (
-              <div className="flex flex-col w-full">
-                <div className=" flex-row justify-between flex ">
-                  <p className="hidden sm:hidden lg:inline-block text-xs select-none">
-                    <span
-                      className={`${"cursor-pointer"}`}
-                      onClick={() =>
-                        slider && swiperRef
-                          ? handlePrev(swiperRef, setImageNumber)
-                          : ""
-                      }
-                    >
-                      {"<"}
-                    </span>
-                    {`${imageNumber} of ${totalNumber}`}
-                    <span
-                      className={`${"cursor-pointer"}`}
-                      onClick={() =>
-                        slider && swiperRef
-                          ? handleNext(swiperRef, setImageNumber)
-                          : ""
-                      }
-                    >
-                      {">"}
-                    </span>
-                  </p>
-                  <div
-                    className="cursor-pointer lg:inline-block hidden"
-                    onClick={() => setSlider(!slider)}
-                  >
-                    {slider ? (
-                      <LayoutGrid size={15} color="#808080" />
-                    ) : (
-                      <Presentation size={15} color="#808080" />
-                    )}
-                  </div>
-                </div>
-                {pathname.includes("/project") && (
-                  <div
-                    onClick={() => setInfo(!info)}
-                    className={`${
-                      info ? "opacity-100" : "opacity-60"
-                    } text-xs lg:inline-block hidden underline transition-all cursor-pointer duration-500 hover:opacity-100 `}
-                  >
-                    Project info
-                  </div>
-                )}
-                {pathname.includes("/commission") && (
-                  <div
-                    onClick={() => setInfo(!info)}
-                    className={`${
-                      info ? "opacity-100" : "opacity-60"
-                    } text-xs lg:inline-block hidden underline transition-all cursor-pointer duration-500 hover:opacity-100 `}
-                  >
-                    Commission info
-                  </div>
-                )}
-              </div>
-            )}
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.div>
+    </div>
   );
-};
-
-export default Siderbar;
+}

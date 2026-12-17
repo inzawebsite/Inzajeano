@@ -1,64 +1,68 @@
 "use client";
-import React, { useEffect, useState } from "react";
+
+import { useEffect, useState } from "react";
 import ArrowLeftImage from "../../../public/assets/left-arrow.png";
 import ArrowRightImage from "../../../public/assets/right-arrow.png";
-import useGlobalStore from "../../../Store/Store";
 
-const CustomNavigation = ({
-  onClickPrev,
-  onClickNext,
-  swiperRef,
-  grid
-}) => {
-  const [imageWidth, setImageWidth] = useState();
-  const [sliderWidth, setSliderWidth] = useState();
+export default function CustomNavigation({ onClickPrev, onClickNext, swiperRef, slideIndex, grid }) {
+  const [dimensions, setDimensions] = useState(null);
 
   useEffect(() => {
-    let index = swiperRef.current.swiper.realIndex;
+    if (grid) return;
 
-    const childElement =
-      swiperRef.current.children[0].children[index]?.children[0];
+    const swiper = swiperRef.current?.swiper;
+    const image = swiper?.slides?.[slideIndex]?.querySelector("img");
+    if (!image || !swiper.el) return;
 
-    if (childElement) {
-      const calculatedImageWidth = childElement.children[1]?.width;
-
-      if (calculatedImageWidth) {
-
-        setImageWidth(calculatedImageWidth);
-        setSliderWidth(swiperRef.current.swiper.width);
-
-      } else {
+    function measure() {
+      const imageWidth = image.width;
+      const sliderWidth = swiper.el.clientWidth;
+      if (!image.complete || !image.naturalWidth || imageWidth <= 0 || sliderWidth <= 0) {
+        setDimensions(null);
+        return;
       }
-    } else {
-    } 
-  });
+      setDimensions((previous) => (
+        previous?.imageWidth === imageWidth && previous.sliderWidth === sliderWidth
+          ? previous
+          : { imageWidth, sliderWidth }
+      ));
+    }
 
-  useEffect(() => {
-  }, [imageWidth, sliderWidth]);
+    const observer = new ResizeObserver(measure);
+    observer.observe(image);
+    observer.observe(swiper.el);
+    image.addEventListener("load", measure);
+    image.addEventListener("error", measure);
+    measure();
+
+    return () => {
+      observer.disconnect();
+      image.removeEventListener("load", measure);
+      image.removeEventListener("error", measure);
+    };
+  }, [grid, slideIndex, swiperRef]);
+
+  const measured = !grid && dimensions;
+  const split = measured ? Math.min(measured.imageWidth / 2, measured.sliderWidth) : null;
 
   return (
-    <div className="absolute  flex flex-row justify-between w-full top-0 z-40 pointer-events-none">
+    <div className="absolute inset-y-0 flex flex-row justify-between w-full z-40 pointer-events-none">
       <div
         onClick={onClickPrev}
-        className="h-[100vh]  absolute left-0 pointer-events-auto"
+        className="h-[100vh] absolute bottom-0 left-0 pointer-events-auto"
         style={{
           cursor: `url(${ArrowLeftImage.src}) 2 2, auto`,
-          width: !grid ? `${imageWidth / 2}px` : "50%"
+          width: measured ? `${split}px` : "50%",
         }}
-      ></div>
-
+      />
       <div
         onClick={onClickNext}
-        className="right   absolute right-0 top-0 pointer-events-auto"
+        className="absolute inset-y-0 right-0 pointer-events-auto"
         style={{
           cursor: `url(${ArrowRightImage.src}) 2 2, auto`,
-          width: !grid
-            ? `${sliderWidth - imageWidth / 2}px`
-            : `50%`,
+          width: measured ? `${measured.sliderWidth - split}px` : "50%",
         }}
-      ></div>
+      />
     </div>
   );
-};
-
-export default CustomNavigation;
+}

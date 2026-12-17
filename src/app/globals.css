@@ -4,7 +4,6 @@
 
 * {
   margin: 0;
-  bottom: 0;
   box-sizing: border-box;
   font-weight: 300;
   color: #808080;
@@ -37,6 +36,7 @@
 @font-face {
   font-family: "AvenirLTStd-Book";
   src: url("/FontsFree-Net-AvenirLTStd-Book.ttf") format("truetype");
+  font-display: swap;
 }
 
 * {

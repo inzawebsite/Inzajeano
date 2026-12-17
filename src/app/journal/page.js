@@ -4,7 +4,7 @@ import { pageMetadata } from "../../../utils/seo";
 
 export const metadata = pageMetadata({
   title: "Journal",
-  path: "/journel",
+  path: "/journal",
   description: "News and updates about the photography and projects of Inzajeano Latif.",
 });
 

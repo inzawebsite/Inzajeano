@@ -3,7 +3,7 @@ import { siteUrl, storyPath } from "../../utils/seo";
 
 export default async function sitemap() {
   const { projects, commissions } = await getSiteInfo();
-  const paths = ["/", "/biography", "/contact", "/journel"].map((path) => ({
+  const paths = ["/", "/biography", "/contact", "/journal"].map((path) => ({
     url: new URL(path, siteUrl).href,
   }));
   for (const [section, stories] of [["project", projects], ["commission", commissions]]) {
