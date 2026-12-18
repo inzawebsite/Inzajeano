@@ -5,7 +5,7 @@ export const dynamic = "force-static";
 
 export default async function sitemap() {
   const { projects, commissions } = await getSiteInfo();
-  const paths = ["/", "/biography", "/contact", "/journal"].map((path) => ({
+  const paths = ["/", "/biography", "/contact"].map((path) => ({
     url: new URL(canonicalPath(path), siteUrl).href,
   }));
   for (const [section, stories] of [["project", projects], ["commission", commissions]]) {

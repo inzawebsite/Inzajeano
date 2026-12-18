@@ -1,14 +1,10 @@
-import React from "react";
-import Siderbar from "../Sidebar/Siderbar";
+import SiteFrame from "../App/SiteFrame";
 import ContactPage from "./ContactPage";
 
-const ContactApp = ({ contactData }) => {
+export default function ContactApp({ contactData }) {
   return (
-    <div className="h-[100svh] w-full overflow-hidden flex flex-col lg:flex-row xl:flex-row  lg:gap-5 ">
-      <Siderbar />
+    <SiteFrame>
       <ContactPage contactData={contactData} />
-    </div>
+    </SiteFrame>
   );
-};
-
-export default ContactApp;
+}

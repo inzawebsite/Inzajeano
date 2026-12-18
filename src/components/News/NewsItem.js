@@ -22,7 +22,7 @@ const NewsItem = ({ news }) => {
             <div key={index} dangerouslySetInnerHTML={createMarkup(vid)} />
           ))}
       </div>
-      <div className="flex flex-col prose">
+      <div className="flex flex-col prose max-w-[60ch]">
         {news.content && (
           <PortableText
             components={portableTextComponents}

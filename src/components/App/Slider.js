@@ -11,7 +11,8 @@ import CustomNavigation from "./CustomNavigation";
 import { handleNext, handlePrev } from "../../../utils/SliderUtils";
 
 const slideWidths = [384, 640, 768, 960, 1280, 1600, 1920, 2200];
-const slideSizes = "(min-width: 1024px) calc(100vw - 200px), 100vw";
+// Desktop reserves 80px of shell padding, 192px for navigation, 64px of gutters and a 144px or 264px credit column.
+const slideSizes = "(min-width: 2000px) 1400px, (min-width: 1440px) calc(100vw - 600px), (min-width: 1024px) calc(100vw - 480px), 100vw";
 
 export default function Slider({ index: initialIndex = 0, images, swiperRef, grid }) {
   const { setImageNumber } = useGlobalStore();
@@ -47,7 +48,7 @@ export default function Slider({ index: initialIndex = 0, images, swiperRef, gri
       initialSlide={initialIndex}
       onSwiper={initialize}
       onSlideChange={updateActiveSlide}
-      className="gallery-swiper h-full min-h-0 min-w-0 overflow-hidden"
+      className={`gallery-swiper h-full min-h-0 min-w-0 overflow-hidden ${grid ? "" : "max-lg:[container-type:size]"}`}
       modules={[EffectFade]}
     >
       {images.map((image, index) => {
@@ -62,12 +63,12 @@ export default function Slider({ index: initialIndex = 0, images, swiperRef, gri
         return (
           <SwiperSlide
             aria-hidden={!active}
-            className="!flex !items-center !justify-center !w-full !h-full min-h-0 min-w-0 lg:!items-start"
+            className={`!flex !justify-center !w-full !h-full min-h-0 min-w-0 lg:!items-start ${grid ? "!items-center" : "!items-start"}`}
             style={{ "--gallery-slide-offset": `${index * -100}%` }}
             key={image._key ?? index}
           >
             <div
-              className="relative !w-full min-h-0 min-w-0 justify-center items-center overflow-hidden p-2 lg:h-full lg:items-start lg:px-7 lg:pt-[var(--desktop-gallery-top)] lg:pb-[var(--desktop-gallery-bottom)]"
+              className={`relative !w-full min-h-0 min-w-0 justify-center items-center overflow-hidden p-2 lg:h-full lg:items-start ${grid ? "lg:px-7 lg:pt-[var(--desktop-gallery-top)] lg:pb-6" : "pt-3 lg:p-0"}`}
               style={{ display: grid ? "flex" : undefined }}
             >
               {active && (
@@ -78,7 +79,7 @@ export default function Slider({ index: initialIndex = 0, images, swiperRef, gri
               )}
               {imageProps && (
                 <img
-                  className="sliderImage h-auto w-full object-contain object-center lg:h-full lg:max-h-full lg:max-w-full lg:object-left-top"
+                  className={`sliderImage h-auto w-full object-contain lg:h-full lg:object-left-top ${grid ? "object-center" : "object-top max-lg:max-h-[calc(100cqh-1.25rem)]"}`}
                   style={{ aspectRatio }}
                   {...imageProps}
                   alt={imageAlt(image)}

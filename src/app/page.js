@@ -18,10 +18,5 @@ export async function generateMetadata() {
 
 export default async function Home() {
   const portfolio = await getPortfolio();
-  return (
-    <main>
-      <h1 className="sr-only">Inzajeano Latif — Documentary and Portrait Photographer</h1>
-      <App portfolioImages={portfolio?.images || []} />
-    </main>
-  );
+  return <App portfolioImages={portfolio?.images || []} />;
 }

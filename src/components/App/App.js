@@ -1,11 +1,10 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import Siderbar from "../Sidebar/Siderbar";
+import SiteFrame from "./SiteFrame";
 import SliderWrapper from "./SliderWrapper";
 import useGlobalStore from "../../../Store/Store";
 import GridImages from "../GridImages/GridImages";
-import { AnimatePresence } from "framer-motion";
 
 const App = ({ portfolioImages }) => {
   const swiperRef = useRef(null);
@@ -17,8 +16,8 @@ const App = ({ portfolioImages }) => {
   }, []);
 
   return (
-    <div className="h-[100svh] w-full overflow-hidden flex flex-col lg:grid lg:grid-cols-[200px_minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)]">
-      <Siderbar swiperRef={swiperRef} slideCount={portfolioImages.length} />
+    <SiteFrame swiperRef={swiperRef} slideCount={portfolioImages.length}>
+      <h1 className="sr-only">Inzajeano Latif — Documentary and Portrait Photographer</h1>
       {slider && portfolioImages.length > 0 && (
         <SliderWrapper
           swiperRef={swiperRef}
@@ -27,11 +26,11 @@ const App = ({ portfolioImages }) => {
       )}
 
       {!slider && (
-        <div className="p-5 lg:p-10">
+        <div className="p-5 lg:h-full lg:p-0 lg:[&>div]:max-h-full">
           <GridImages portfolioImages={portfolioImages} />
         </div>
       )}
-    </div>
+    </SiteFrame>
   );
 };
 

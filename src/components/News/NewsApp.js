@@ -1,14 +1,10 @@
-import React from "react";
-import Siderbar from "../Sidebar/Siderbar";
+import SiteFrame from "../App/SiteFrame";
 import News from "./News";
 
-const NewsApp = ({ projectsName, newsData, audioProjects }) => {
+export default function NewsApp({ newsData }) {
   return (
-    <div className="h-[100svh] w-full overflow-hidden flex flex-col lg:flex-row xl:flex-row  lg:gap-5 ">
-      <Siderbar audioProjects={audioProjects} projectsName={projectsName} />
+    <SiteFrame>
       <News newsData={newsData} />
-    </div>
+    </SiteFrame>
   );
-};
-
-export default NewsApp;
+}
