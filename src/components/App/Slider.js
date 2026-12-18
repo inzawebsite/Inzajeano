@@ -75,7 +75,7 @@ export default function Slider({ index: initialIndex = 0, images, swiperRef, gri
               )}
               {showImage && (
                 <img
-                  className="sliderImage object-contain object-center p-2 lg:h-full lg:w-full lg:max-h-full lg:max-w-full lg:p-0"
+                  className="sliderImage w-auto object-contain object-center p-2 lg:h-full lg:w-full lg:max-h-full lg:max-w-full lg:p-0"
                   {...responsiveImage(image, slideWidths, slideSizes)}
                   alt={imageAlt(image)}
                   loading={initial ? "eager" : "lazy"}

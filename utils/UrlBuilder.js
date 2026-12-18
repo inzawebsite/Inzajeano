@@ -13,14 +13,23 @@ export function sanityImage(source) {
 export function responsiveImage(source, widths, sizes) {
   const image = sanityImage(source);
   const reference = typeof source === "string" ? source : source?.asset?._ref || source?.asset?._id;
-  const originalWidth = Number(reference?.match(/-(\d+)x\d+-[^-]+$/)?.[1]);
+  const [, assetWidth, assetHeight] = reference?.match(/-(\d+)x(\d+)-[^-]+$/) ?? [];
+  const originalWidth = Number(assetWidth);
   const candidates = originalWidth
     ? [...new Set(widths.map((width) => Math.min(width, originalWidth)))]
     : widths;
   const resized = (width) => image.width(width).url();
 
+  const src = resized(candidates[Math.min(2, candidates.length - 1)]);
+  // Match Sanity's crop rectangle so the reserved aspect ratio also fits cropped assets.
+  const rect = source?.crop && new URL(src).searchParams.get("rect")?.split(",");
+  const width = Number(rect?.[2] ?? assetWidth);
+  const height = Number(rect?.[3] ?? assetHeight);
+
   return {
-    src: resized(candidates[Math.min(2, candidates.length - 1)]),
+    src,
+    width: width || undefined,
+    height: height || undefined,
     srcSet: candidates.map((width) => `${resized(width)} ${width}w`).join(", "),
     sizes,
   };

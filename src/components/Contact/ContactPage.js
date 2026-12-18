@@ -13,7 +13,7 @@ const ContactPage = ({ contactData }) => {
           contactData.images.map((img, index) => (
             <img
               key={index}
-              className=" lg:h-[200px]"
+              className="w-auto lg:h-[200px]"
               {...responsiveImage(img, [240, 480, 768, 1100], "(min-width: 1024px) 320px, 100vw")}
               alt={imageAlt(img)}
               loading={index === 0 ? "eager" : "lazy"}

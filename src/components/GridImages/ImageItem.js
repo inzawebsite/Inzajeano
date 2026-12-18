@@ -60,7 +60,7 @@ const ImageItem = ({ img, index, pdf, portfolioImages }) => {
         </div>
       )}
       <img
-        className="h-[200px] object-cover"
+        className="h-[200px] w-auto object-cover"
         style={{ opacity: images.includes(pdfImage) ? 0.4 : 1 }}
         {...responsiveImage(img, [240, 400, 640, 960], "(max-width: 640px) 85vw, 360px")}
         alt={imageAlt(img)}

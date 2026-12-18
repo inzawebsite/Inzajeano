@@ -9,7 +9,7 @@ import { handleNext, handlePrev } from "../../../utils/SliderUtils";
 import { useNavigation } from "./NavigationProvider";
 
 function linkStyle(active) {
-  return active ? "text-[#000000] opacity-100" : "hover:opacity-100 hover:text-[#000000] opacity-60";
+  return active ? "text-black" : "text-[#595959] hover:text-black focus-visible:text-black";
 }
 
 function SeriesLinks({ id, label, prefix, items, expanded, pathname, onToggle }) {
@@ -36,7 +36,7 @@ function SeriesLinks({ id, label, prefix, items, expanded, pathname, onToggle })
               aria-current={active ? "page" : undefined}
               className={`${linkStyle(active)} duration-500 whitespace-pre-wrap cursor-pointer transition-all text-xs`}
             >
-              <span>/ </span>
+              <span className="text-inherit">/ </span>
               {title}
             </Link>
           );
@@ -61,7 +61,7 @@ export default function Sidebar({ swiperRef }) {
   const [expandedGroup, setExpandedGroup] = useState(activeGroup);
   const { slider, imageNumber, totalNumber, setSlider, info, setInfo } = useGlobalStore();
   const infoLabel = activeGroup === "projects" ? "Project info" : "Commission info";
-  const infoStyle = info ? "opacity-100" : "opacity-60";
+  const infoStyle = linkStyle(info);
 
   useEffect(() => {
     setOpen(false);
@@ -76,9 +76,9 @@ export default function Sidebar({ swiperRef }) {
   return (
     <div className="p-2 md:p-2 lg:p-7 lg:pt-[1.9rem] sm:w-screen whitespace-nowrap md:w-screen lg:max-w-[200px]">
       <div className="flex flex-row justify-between w-full">
-        <Link href="/" className="text-lg hover-underline-animation whitespace-nowrap">
-          <span className="font-semibold opacity-80">Inzajeano</span>
-          <span className="opacity-80"> Latif</span>
+        <Link href="/" className="text-lg hover-underline-animation whitespace-nowrap !text-[#595959]">
+          <span className="font-semibold text-inherit">Inzajeano</span>
+          <span className="text-inherit"> Latif</span>
         </Link>
         <button
           type="button"
@@ -88,7 +88,7 @@ export default function Sidebar({ swiperRef }) {
           aria-controls="sidebar-navigation"
           onClick={() => setOpen(!open)}
         >
-          {open ? <X /> : <Menu />}
+          {open ? <X color="#595959" /> : <Menu color="#595959" />}
         </button>
       </div>
       <div className="flex flex-row mt-3 gap-3 items-center lg:hidden">
@@ -98,13 +98,13 @@ export default function Sidebar({ swiperRef }) {
           aria-label={slider ? "Show image grid" : "Show slideshow"}
           onClick={() => setSlider(!slider)}
         >
-          {slider ? <LayoutGrid size={20} color="#808080" /> : <Presentation size={20} color="#808080" />}
+          {slider ? <LayoutGrid size={20} color="#595959" /> : <Presentation size={20} color="#595959" />}
         </button>
         {activeGroup && (
           <button
             type="button"
             onClick={() => setInfo(!info)}
-            className={`${infoStyle} text-sm underline transition-all cursor-pointer duration-500 hover:opacity-100`}
+            className={`${infoStyle} text-sm underline transition-all cursor-pointer duration-500`}
           >
             {infoLabel}
           </button>
@@ -156,16 +156,16 @@ export default function Sidebar({ swiperRef }) {
         {(pathname === "/" || activeGroup) && (
           <div className="flex flex-col w-full">
             <div className="flex-row justify-between flex">
-              <p className="hidden sm:hidden lg:inline-block text-xs select-none">
+              <p className="hidden sm:hidden lg:inline-block text-xs text-[#595959] select-none">
                 <span
-                  className="cursor-pointer"
+                  className="cursor-pointer text-inherit"
                   onClick={() => { if (slider && swiperRef?.current) handlePrev(swiperRef); }}
                 >
                   {"<"}
                 </span>
                 {`${imageNumber} of ${totalNumber}`}
                 <span
-                  className="cursor-pointer"
+                  className="cursor-pointer text-inherit"
                   onClick={() => { if (slider && swiperRef?.current) handleNext(swiperRef); }}
                 >
                   {">"}
@@ -177,14 +177,14 @@ export default function Sidebar({ swiperRef }) {
                 aria-label={slider ? "Show image grid" : "Show slideshow"}
                 onClick={() => setSlider(!slider)}
               >
-                {slider ? <LayoutGrid size={15} color="#808080" /> : <Presentation size={15} color="#808080" />}
+                {slider ? <LayoutGrid size={15} color="#595959" /> : <Presentation size={15} color="#595959" />}
               </button>
             </div>
             {activeGroup && (
               <button
                 type="button"
                 onClick={() => setInfo(!info)}
-                className={`${infoStyle} text-left text-xs lg:inline-block hidden underline transition-all cursor-pointer duration-500 hover:opacity-100`}
+                className={`${infoStyle} text-left text-xs lg:inline-block hidden underline transition-all cursor-pointer duration-500`}
               >
                 {infoLabel}
               </button>
