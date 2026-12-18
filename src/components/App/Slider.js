@@ -14,7 +14,7 @@ const slideWidths = [384, 640, 768, 960, 1280, 1600, 1920, 2200];
 const slideSizes = "(min-width: 1024px) calc(100vw - 200px), 100vw";
 
 export default function Slider({ index: initialIndex = 0, images, swiperRef, grid }) {
-  const { setImageNumber, setTotalNumber } = useGlobalStore();
+  const { setImageNumber } = useGlobalStore();
   const [{ activeIndex, moved }, setPosition] = useState({ activeIndex: initialIndex, moved: false });
   const [initialSettled, setInitialSettled] = useState(false);
   const { length } = images;
@@ -28,7 +28,6 @@ export default function Slider({ index: initialIndex = 0, images, swiperRef, gri
 
   function initialize(swiper) {
     updateActiveSlide(swiper);
-    setTotalNumber(length);
     // The eager image may have finished before hydration attached its handlers.
     if (swiper.slides[initialIndex]?.querySelector("img")?.complete) setInitialSettled(true);
   }

@@ -71,7 +71,7 @@
     --desktop-sidebar-top: 1.9rem;
     --desktop-sidebar-name-height: 1.75rem;
     --desktop-sidebar-nav-bottom: 1.5rem;
-    --desktop-sidebar-info-height: 1rem;
+    --desktop-sidebar-info-space: calc(1.5rem + 0.25rem);
     --desktop-gallery-top: calc(var(--desktop-sidebar-top) + var(--desktop-sidebar-name-height) + 6px);
     --desktop-gallery-bottom: var(--desktop-sidebar-nav-bottom);
   }
