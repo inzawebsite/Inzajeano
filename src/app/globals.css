@@ -67,6 +67,10 @@
 }
 
 @media (min-width: 1024px) {
+  :root {
+    --desktop-gallery-top: 1.9rem;
+  }
+
   /* Fade slides are one stage wide. Percent offsets track resize before Swiper's observer runs. */
   .gallery-swiper > .swiper-wrapper > .swiper-slide {
     transform: translateX(var(--gallery-slide-offset)) !important;

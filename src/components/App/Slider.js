@@ -63,12 +63,12 @@ export default function Slider({ index: initialIndex = 0, images, swiperRef, gri
         return (
           <SwiperSlide
             aria-hidden={!active}
-            className="!flex !items-center !justify-center !w-full !h-full min-h-0 min-w-0"
+            className="!flex !items-center !justify-center !w-full !h-full min-h-0 min-w-0 lg:!items-start"
             style={{ "--gallery-slide-offset": `${index * -100}%` }}
             key={image._key ?? index}
           >
             <div
-              className="relative !w-full min-h-0 min-w-0 justify-center items-center overflow-hidden p-2 lg:h-full lg:p-7"
+              className="relative !w-full min-h-0 min-w-0 justify-center items-center overflow-hidden p-2 lg:h-full lg:items-start lg:p-7 lg:pt-[var(--desktop-gallery-top)]"
               style={{ display: grid ? "flex" : undefined }}
             >
               {active && (
@@ -79,7 +79,7 @@ export default function Slider({ index: initialIndex = 0, images, swiperRef, gri
               )}
               {imageProps && (
                 <img
-                  className="sliderImage h-auto w-full object-contain object-center lg:h-full lg:max-h-full lg:max-w-full"
+                  className="sliderImage h-auto w-full object-contain object-center lg:h-full lg:max-h-full lg:max-w-full lg:object-top"
                   style={{ aspectRatio }}
                   {...imageProps}
                   alt={imageAlt(image)}

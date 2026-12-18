@@ -75,7 +75,7 @@ export default function Sidebar({ swiperRef }) {
   }
 
   return (
-    <div className="p-2 md:p-2 lg:p-7 lg:pt-[1.9rem] sm:w-screen whitespace-nowrap md:w-screen lg:max-w-[200px]">
+    <div className="p-2 md:p-2 lg:p-7 lg:pt-[var(--desktop-gallery-top)] sm:w-screen whitespace-nowrap md:w-screen lg:max-w-[200px]">
       <div className="flex flex-row justify-between w-full">
         <Link href="/" className="text-lg hover-underline-animation whitespace-nowrap !text-[#595959]">
           <span className="font-semibold text-inherit">Inzajeano</span>
