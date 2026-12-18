@@ -8,6 +8,8 @@ import useGlobalStore from "../../../Store/Store";
 import { handleNext, handlePrev } from "../../../utils/SliderUtils";
 import { useNavigation } from "./NavigationProvider";
 
+const navTarget = "flex min-h-6 min-w-6 items-center text-xs";
+
 function linkStyle(active) {
   return active ? "text-black" : "text-[#595959] hover:text-black focus-visible:text-black";
 }
@@ -19,12 +21,12 @@ function SeriesLinks({ id, label, prefix, items, expanded, pathname, onToggle })
         type="button"
         aria-controls={id}
         aria-expanded={expanded}
-        className={`${linkStyle(pathname.startsWith(prefix + "/"))} text-left duration-500 cursor-pointer transition-all text-xs`}
+        className={`${navTarget} ${linkStyle(pathname.startsWith(prefix + "/"))} text-left duration-500 cursor-pointer transition-all`}
         onClick={onToggle}
       >
         {label}
       </button>
-      <div id={id} className={`${expanded ? "flex" : "hidden"} gap-1 flex-col pl-5`}>
+      <div id={id} className={`${expanded ? "flex" : "hidden"} gap-0.5 flex-col pl-5`}>
         {items.map(({ slug, title }) => {
           const href = `${prefix}/${encodeURIComponent(slug.current)}`;
           const active = pathname === href || pathname === `${prefix}/${slug.current}`;
@@ -34,10 +36,9 @@ function SeriesLinks({ id, label, prefix, items, expanded, pathname, onToggle })
               href={href}
               prefetch={false}
               aria-current={active ? "page" : undefined}
-              className={`${linkStyle(active)} duration-500 whitespace-pre-wrap cursor-pointer transition-all text-xs`}
+              className={`${navTarget} ${linkStyle(active)} duration-500 whitespace-pre-wrap cursor-pointer transition-all`}
             >
-              <span className="text-inherit">/ </span>
-              {title}
+              <span className="text-inherit">/ {title}</span>
             </Link>
           );
         })}
@@ -114,9 +115,9 @@ export default function Sidebar({ swiperRef }) {
         id="sidebar-navigation"
         className={`${open ? "flex" : "hidden"} lg:flex flex-col h-full py-5 md:py-5 lg:pt-10 lg:pb-6 justify-between`}
       >
-        <nav className="flex gap-1 flex-col" aria-label="Main navigation">
+        <nav className="flex gap-0.5 flex-col" aria-label="Main navigation">
           <Link
-            className={`${linkStyle(pathname === "/")} duration-500 transition-all text-xs`}
+            className={`${navTarget} ${linkStyle(pathname === "/")} duration-500 transition-all`}
             href="/"
             aria-current={pathname === "/" ? "page" : undefined}
           >
@@ -140,13 +141,13 @@ export default function Sidebar({ swiperRef }) {
             pathname={pathname}
             onToggle={() => toggleGroup("commissions")}
           />
-          <div className="flex-col gap-1 flex">
+          <div className="flex-col gap-0.5 flex">
             {mainLinks.map(([href, label]) => (
               <Link
                 key={href}
                 href={href}
                 aria-current={pathname === href ? "page" : undefined}
-                className={`${linkStyle(pathname === href)} duration-500 cursor-pointer transition-all text-xs`}
+                className={`${navTarget} ${linkStyle(pathname === href)} duration-500 cursor-pointer transition-all`}
               >
                 {label}
               </Link>
