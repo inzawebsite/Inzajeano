@@ -17,7 +17,7 @@ const App = ({ portfolioImages }) => {
   }, []);
 
   return (
-    <div className="h-[100svh]  w-full overflow-hidden flex flex-col lg:flex-row xl:flex-row ">
+    <div className="h-[100svh] w-full overflow-hidden flex flex-col lg:grid lg:grid-cols-[200px_minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)]">
       <Siderbar swiperRef={swiperRef} />
       {slider && portfolioImages.length > 0 && (
         <SliderWrapper

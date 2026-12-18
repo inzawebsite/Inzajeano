@@ -43,11 +43,12 @@ export default function Slider({ index: initialIndex = 0, images, swiperRef, gri
     <Swiper
       ref={swiperRef}
       effect="fade"
+      fadeEffect={{ crossFade: true }}
       speed={500}
       initialSlide={initialIndex}
       onSwiper={initialize}
       onSlideChange={updateActiveSlide}
-      className="h-full"
+      className="gallery-swiper h-full min-h-0 min-w-0 overflow-hidden"
       modules={[EffectFade]}
     >
       {images.map((image, index) => {
@@ -57,26 +58,24 @@ export default function Slider({ index: initialIndex = 0, images, swiperRef, gri
 
         return (
           <SwiperSlide
-            className="!flex !items-center !justify-center !w-full !h-full"
+            aria-hidden={!active}
+            className="!flex !items-center !justify-center !w-full !h-full min-h-0 min-w-0"
+            style={{ "--gallery-slide-offset": `${index * -100}%` }}
             key={image._key ?? index}
           >
             <div
-              className="!w-full justify-center items-center relative overflow-hidden"
+              className="relative !w-full min-h-0 min-w-0 justify-center items-center overflow-hidden lg:h-full lg:p-7"
               style={{ display: grid ? "flex" : undefined }}
             >
               {active && (
                 <CustomNavigation
-                  slideIndex={index}
-                  grid={grid}
-                  swiperRef={swiperRef}
                   onClickPrev={() => handlePrev(swiperRef)}
                   onClickNext={() => handleNext(swiperRef)}
                 />
               )}
               {showImage && (
                 <img
-                  style={{ objectFit: "cover" }}
-                  className="sliderImage lg:h-screen p-2 md:p-2 lg:p-7"
+                  className="sliderImage object-contain object-center p-2 lg:h-full lg:w-full lg:max-h-full lg:max-w-full lg:p-0"
                   {...responsiveImage(image, slideWidths, slideSizes)}
                   alt={imageAlt(image)}
                   loading={initial ? "eager" : "lazy"}

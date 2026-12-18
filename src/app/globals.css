@@ -61,7 +61,19 @@
   transition: opacity 1000ms;
 }
 
-@media (orientation: landscape) and (max-device-width: 1024px) {
+/* Keep neighboring images mounted for loading without painting them behind the active slide. */
+.gallery-swiper > .swiper-wrapper > .swiper-slide[aria-hidden="true"] {
+  visibility: hidden;
+}
+
+@media (min-width: 1024px) {
+  /* Fade slides are one stage wide. Percent offsets track resize before Swiper's observer runs. */
+  .gallery-swiper > .swiper-wrapper > .swiper-slide {
+    transform: translateX(var(--gallery-slide-offset)) !important;
+  }
+}
+
+@media (orientation: landscape) and (max-device-width: 1024px) and (max-width: 1023px) {
   .sliderImage {
     height: 90svh !important;
   }
