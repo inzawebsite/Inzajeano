@@ -22,7 +22,7 @@ const App = ({ portfolioImages, projectData }) => {
     <div className="h-[100svh] w-full overflow-hidden flex flex-col lg:grid lg:grid-cols-[200px_minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)] lg:gap-5">
       <Siderbar swiperRef={swiperRef} />
 
-      <div className="relative h-full w-full min-h-0 min-w-0">
+      <div className="relative h-full w-full min-h-0 min-w-0 lg:[--desktop-gallery-bottom:calc(var(--desktop-sidebar-nav-bottom)_+_var(--desktop-sidebar-info-height))]">
         
         {slider && portfolioImages && portfolioImages.length > 0 && (
           <SliderWrapper

@@ -75,9 +75,9 @@ export default function Sidebar({ swiperRef }) {
   }
 
   return (
-    <div className="p-2 md:p-2 lg:p-7 lg:pt-[var(--desktop-gallery-top)] sm:w-screen whitespace-nowrap md:w-screen lg:max-w-[200px]">
+    <div className="p-2 md:p-2 lg:p-7 lg:pt-[var(--desktop-sidebar-top)] sm:w-screen whitespace-nowrap md:w-screen lg:max-w-[200px]">
       <div className="flex flex-row justify-between w-full">
-        <Link href="/" className="text-lg hover-underline-animation whitespace-nowrap !text-[#595959]">
+        <Link href="/" className="text-lg hover-underline-animation whitespace-nowrap !text-[#595959] lg:leading-[var(--desktop-sidebar-name-height)]">
           <span className="font-semibold text-inherit">Inzajeano</span>
           <span className="text-inherit"> Latif</span>
         </Link>
@@ -113,7 +113,7 @@ export default function Sidebar({ swiperRef }) {
       </div>
       <div
         id="sidebar-navigation"
-        className={`${open ? "flex" : "hidden"} lg:flex flex-col h-full py-5 md:py-5 lg:pt-10 lg:pb-6 justify-between`}
+        className={`${open ? "flex" : "hidden"} lg:flex flex-col h-full py-5 md:py-5 lg:pt-10 lg:pb-[var(--desktop-sidebar-nav-bottom)] justify-between`}
       >
         <nav className="flex gap-0.5 flex-col" aria-label="Main navigation">
           <Link
@@ -185,7 +185,7 @@ export default function Sidebar({ swiperRef }) {
               <button
                 type="button"
                 onClick={() => setInfo(!info)}
-                className={`${infoStyle} text-left text-xs lg:inline-block hidden underline transition-all cursor-pointer duration-500`}
+                className={`${infoStyle} text-left text-xs lg:inline-block lg:leading-[var(--desktop-sidebar-info-height)] hidden underline transition-all cursor-pointer duration-500`}
               >
                 {infoLabel}
               </button>
