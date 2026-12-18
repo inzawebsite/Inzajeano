@@ -75,7 +75,7 @@
 
 @media (orientation: landscape) and (max-device-width: 1024px) and (max-width: 1023px) {
   .sliderImage {
-    height: 90svh !important;
+    height: calc(90svh - 1rem) !important;
   }
 }
 

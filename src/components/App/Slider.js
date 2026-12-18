@@ -55,6 +55,10 @@ export default function Slider({ index: initialIndex = 0, images, swiperRef, gri
         const active = index === activeIndex;
         const initial = index === initialIndex;
         const showImage = active || ((initialSettled || moved) && neighbors.includes(index));
+        const imageProps = showImage ? responsiveImage(image, slideWidths, slideSizes) : null;
+        const { width, height } = imageProps ?? {};
+        // Lock the reserved ratio to the asset dimensions before any CDN variant decodes.
+        const aspectRatio = width && height ? `${width} / ${height}` : undefined;
 
         return (
           <SwiperSlide
@@ -64,7 +68,7 @@ export default function Slider({ index: initialIndex = 0, images, swiperRef, gri
             key={image._key ?? index}
           >
             <div
-              className="relative !w-full min-h-0 min-w-0 justify-center items-center overflow-hidden lg:h-full lg:p-7"
+              className="relative !w-full min-h-0 min-w-0 justify-center items-center overflow-hidden p-2 lg:h-full lg:p-7"
               style={{ display: grid ? "flex" : undefined }}
             >
               {active && (
@@ -73,10 +77,11 @@ export default function Slider({ index: initialIndex = 0, images, swiperRef, gri
                   onClickNext={() => handleNext(swiperRef)}
                 />
               )}
-              {showImage && (
+              {imageProps && (
                 <img
-                  className="sliderImage w-auto object-contain object-center p-2 lg:h-full lg:w-full lg:max-h-full lg:max-w-full lg:p-0"
-                  {...responsiveImage(image, slideWidths, slideSizes)}
+                  className="sliderImage h-auto w-full object-contain object-center lg:h-full lg:max-h-full lg:max-w-full"
+                  style={{ aspectRatio }}
+                  {...imageProps}
                   alt={imageAlt(image)}
                   loading={initial ? "eager" : "lazy"}
                   fetchPriority={initial ? "high" : active ? "auto" : "low"}
