@@ -32,6 +32,82 @@
   transform-origin: bottom left;
 }
 
+/* Keep the titles on the same left edge while the marker shows the menu state. */
+.series-marker {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  margin-left: 8px;
+  color: inherit;
+}
+
+.series-marker::before,
+.series-marker::after {
+  content: "";
+  position: absolute;
+  inset: 4px 0;
+  background: currentColor;
+}
+
+.series-marker::after {
+  transform: rotate(90deg);
+}
+
+.series-toggle[aria-expanded="true"] .series-marker::after {
+  transform: rotate(0);
+}
+
+.site-name::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1.5px;
+  background: linear-gradient(90deg, white 34%, #262626 54%, white 66%) 100% 0 / 300% 100% no-repeat;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .series-marker::after {
+    transition: transform 220ms ease-out;
+  }
+
+  .series-links {
+    animation: reveal-series 260ms ease-out;
+  }
+
+  .site-name:is(:hover, :focus-visible)::after {
+    animation: name-sweep 950ms ease-in-out;
+  }
+
+  .site-name:active::after {
+    animation: none;
+  }
+
+  #sidebar-navigation :is(a, button):active {
+    transform: translateX(2px);
+  }
+
+  #sidebar-navigation a[aria-current="page"] {
+    animation: select-link 300ms ease-out;
+  }
+}
+
+@keyframes name-sweep {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+
+@keyframes reveal-series {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes select-link {
+  from { color: #737373; }
+  to { color: #171717; }
+}
+
 @font-face {
   font-family: "AvenirLTStd-Book";
   src: url("/FontsFree-Net-AvenirLTStd-Book.ttf") format("truetype");
@@ -67,7 +143,8 @@
 
 @media (min-width: 1024px) {
   :root {
-    --desktop-stage-top: 61px;
+    /* Align the stage with the cap height of Portfolio in the sidebar. */
+    --desktop-stage-top: 52px;
   }
 
   /* Fade slides are one stage wide. Percent offsets track resize before Swiper's observer runs. */

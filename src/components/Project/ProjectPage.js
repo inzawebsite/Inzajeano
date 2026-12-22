@@ -44,9 +44,9 @@ const App = ({ portfolioImages, projectData }) => {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.5, ease: "easeInOut" }}
             style={{ backgroundColor: "rgba(255,255,255,0.85)" }}
-            className="fixed p-5 lg:p-7 z-[999] top-0 w-full h-screen overflow-y-scroll lg:absolute lg:inset-0 lg:h-full"
+            className="absolute inset-0 z-[999] overflow-y-auto p-5 lg:p-7"
           >
-            <div className="max-w-[80vw] mt-16 prose prose-p:!text-[#101010]">
+            <div className="max-w-[80vw] lg:mt-16 prose prose-p:!text-[#101010]">
               <PortableText components={portableTextComponents} value={projectData.info} />
               <div className="flex flex-col mt-5">
                 {projectData.links &&
