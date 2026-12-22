@@ -7,24 +7,27 @@ import { LayoutGrid, Menu, Presentation, X } from "lucide-react";
 import useGlobalStore from "../../../Store/Store";
 import { useNavigation } from "./NavigationProvider";
 
-const navTarget = "flex min-h-6 min-w-6 items-center text-xs";
+const navTarget = "flex min-h-6 min-w-6 items-center text-[14px] leading-snug";
+const subNavTarget = "flex min-h-6 min-w-6 items-center text-[12.5px] leading-snug";
 function linkStyle(active) {
-  return active ? "text-black" : "text-[#595959] hover:text-black focus-visible:text-black";
+  return active
+    ? "font-medium text-neutral-900"
+    : "font-normal text-neutral-500 hover:text-neutral-900 focus-visible:text-neutral-900 transition-colors";
 }
 
 function SeriesLinks({ id, label, prefix, items, expanded, pathname, onToggle }) {
   return (
-    <>
+    <div>
       <button
         type="button"
         aria-controls={id}
         aria-expanded={expanded}
-        className={`${navTarget} ${linkStyle(pathname.startsWith(prefix + "/"))} text-left duration-500 cursor-pointer transition-all`}
+        className={`${navTarget} ${linkStyle(pathname.startsWith(prefix + "/"))} text-left cursor-pointer`}
         onClick={onToggle}
       >
         {label}
       </button>
-      <div id={id} className={`${expanded ? "flex" : "hidden"} gap-0.5 flex-col pl-5`}>
+      <div id={id} className={`${expanded ? "flex" : "hidden"} mt-1.5 flex-col space-y-1 pl-4`}>
         {items.map(({ slug, title }) => {
           const href = `${prefix}/${encodeURIComponent(slug.current)}`;
           const active = pathname === href || pathname === `${prefix}/${slug.current}`;
@@ -34,17 +37,17 @@ function SeriesLinks({ id, label, prefix, items, expanded, pathname, onToggle })
               href={href}
               prefetch={false}
               aria-current={active ? "page" : undefined}
-              className={`${navTarget} ${linkStyle(active)} duration-500 whitespace-pre-wrap cursor-pointer transition-all`}
+              className={`${subNavTarget} ${linkStyle(active)} whitespace-pre-wrap cursor-pointer`}
             >
-              <span className="flex items-start gap-1 text-inherit">
-                <span aria-hidden="true" className="shrink-0 text-inherit">/</span>
-                <span className="min-w-0 text-inherit">{title}</span>
+              <span className="flex items-start gap-1 text-inherit [font-weight:inherit]">
+                <span aria-hidden="true" className="shrink-0 text-inherit [font-weight:inherit]">/</span>
+                <span className="min-w-0 text-inherit [font-weight:inherit]">{title}</span>
               </span>
             </Link>
           );
         })}
       </div>
-    </>
+    </div>
   );
 }
 
@@ -53,7 +56,7 @@ const mainLinks = [
   ["/biography", "Biography"],
 ];
 
-export default function Sidebar({ gallery = false, children }) {
+export default function Sidebar({ gallery = false, infoLabel, children }) {
   const { projects, commissions } = useNavigation();
   const pathname = usePathname().replace(/\/$/, "") || "/";
   const activeGroup = pathname.startsWith("/project/") ? "projects"
@@ -61,7 +64,6 @@ export default function Sidebar({ gallery = false, children }) {
   const [open, setOpen] = useState(false);
   const [expandedGroup, setExpandedGroup] = useState(activeGroup);
   const { slider, setSlider, info, setInfo } = useGlobalStore();
-  const infoLabel = activeGroup === "projects" ? "Project info" : "Commission info";
   const infoStyle = linkStyle(info);
 
   useEffect(() => {
@@ -75,11 +77,14 @@ export default function Sidebar({ gallery = false, children }) {
   }
 
   return (
-    <aside className="w-full whitespace-nowrap p-2 lg:flex lg:w-48 lg:shrink-0 lg:flex-col lg:p-0">
+    <aside className="w-full whitespace-nowrap p-2 lg:relative lg:z-10 lg:flex lg:w-52 lg:shrink-0 lg:flex-col lg:p-0">
       <div className="flex flex-row justify-between w-full lg:shrink-0">
-        <Link href="/" className="text-lg hover-underline-animation whitespace-nowrap !text-[#595959] lg:leading-[var(--desktop-sidebar-name-height)]">
-          <span className="font-semibold text-inherit">Inzajeano</span>
-          <span className="text-inherit"> Latif</span>
+        <Link
+          href="/"
+          className="hover-underline-animation min-h-6 whitespace-nowrap text-[19px] leading-tight tracking-[-0.02em]"
+        >
+          <span className="font-semibold text-neutral-950">Inzajeano</span>{" "}
+          <span className="font-normal text-neutral-700">Latif</span>
         </Link>
         <button
           type="button"
@@ -93,20 +98,21 @@ export default function Sidebar({ gallery = false, children }) {
         </button>
       </div>
       {gallery && (
-        <div className="flex flex-row mt-3 gap-3 items-center lg:hidden">
+        <div className="mt-2 flex items-center gap-3 lg:hidden">
           <button
             type="button"
-            className="cursor-pointer"
+            className="inline-flex h-6 w-6 items-center justify-center"
             aria-label={slider ? "Show image grid" : "Show slideshow"}
             onClick={() => setSlider(!slider)}
           >
             {slider ? <LayoutGrid size={20} color="#595959" /> : <Presentation size={20} color="#595959" />}
           </button>
-          {activeGroup && (
+          {infoLabel && (
             <button
               type="button"
               onClick={() => setInfo(!info)}
-              className={`${infoStyle} text-sm underline transition-all cursor-pointer duration-500`}
+              aria-expanded={info}
+              className={`${infoStyle} min-h-6 min-w-6 text-sm underline transition-all cursor-pointer duration-500`}
             >
               {infoLabel}
             </button>
@@ -115,11 +121,11 @@ export default function Sidebar({ gallery = false, children }) {
       )}
       <div
         id="sidebar-navigation"
-        className={`${open ? "flex" : "hidden"} lg:flex flex-col h-full py-5 md:py-5 lg:h-auto lg:min-h-0 lg:overflow-y-auto lg:pt-10 lg:pb-6`}
+        className={`${open ? "flex" : "hidden"} lg:flex flex-col h-full py-5 md:py-5 lg:h-auto lg:min-h-0 lg:overflow-y-auto lg:pt-[21.25px] lg:pb-6`}
       >
-        <nav className="flex gap-0.5 flex-col" aria-label="Main navigation">
+        <nav className="flex flex-col space-y-1.5" aria-label="Main navigation">
           <Link
-            className={`${navTarget} ${linkStyle(pathname === "/")} duration-500 transition-all`}
+            className={`${navTarget} ${linkStyle(pathname === "/")}`}
             href="/"
             aria-current={pathname === "/" ? "page" : undefined}
           >
@@ -143,18 +149,16 @@ export default function Sidebar({ gallery = false, children }) {
             pathname={pathname}
             onToggle={() => toggleGroup("commissions")}
           />
-          <div className="flex-col gap-0.5 flex">
-            {mainLinks.map(([href, label]) => (
-              <Link
-                key={href}
-                href={href}
-                aria-current={pathname === href ? "page" : undefined}
-                className={`${navTarget} ${linkStyle(pathname === href)} duration-500 cursor-pointer transition-all`}
-              >
-                {label}
-              </Link>
-            ))}
-          </div>
+          {mainLinks.map(([href, label]) => (
+            <Link
+              key={href}
+              href={href}
+              aria-current={pathname === href ? "page" : undefined}
+              className={`${navTarget} ${linkStyle(pathname === href)} cursor-pointer`}
+            >
+              {label}
+            </Link>
+          ))}
         </nav>
       </div>
       {children}

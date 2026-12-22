@@ -23,6 +23,9 @@ export default async function RootLayout({ children }) {
   };
   return (
     <html lang="en">
+      <head>
+        <link rel="preload" href="/FontsFree-Net-AvenirLTStd-Book.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
+      </head>
       <body>
         <NavigationProvider links={links}>{children}</NavigationProvider>
       </body>

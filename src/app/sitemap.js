@@ -1,17 +1,17 @@
 import { getSiteInfo } from "../../utils/fetchData";
-import { canonicalPath, siteUrl, storyPath } from "../../utils/seo";
+import { canonicalUrl, storyPath } from "../../utils/seo";
 
 export const dynamic = "force-static";
 
 export default async function sitemap() {
   const { projects, commissions } = await getSiteInfo();
   const paths = ["/", "/biography", "/contact"].map((path) => ({
-    url: new URL(canonicalPath(path), siteUrl).href,
+    url: canonicalUrl(path),
   }));
   for (const [section, stories] of [["project", projects], ["commission", commissions]]) {
     for (const story of stories) {
       paths.push({
-        url: new URL(canonicalPath(storyPath(section, story.slug.current)), siteUrl).href,
+        url: canonicalUrl(storyPath(section, story.slug.current)),
         lastModified: story._updatedAt,
       });
     }

@@ -23,8 +23,12 @@ export function canonicalPath(path) {
   return path.endsWith("/") ? path : `${path}/`;
 }
 
+export function canonicalUrl(path) {
+  return new URL(canonicalPath(path), siteUrl).href;
+}
+
 export function pageMetadata({ title, path, description, image }) {
-  const canonical = canonicalPath(path);
+  const canonical = canonicalUrl(path);
   const socialTitle = `${title} | ${siteName}`;
   const socialImage = image?.asset && {
     url: sanityImage(image).width(1200).url(),

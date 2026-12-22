@@ -6,13 +6,12 @@
   margin: 0;
   box-sizing: border-box;
   font-weight: 300;
-  color: #808080;
+  color: #737373;
 }
 
 .hover-underline-animation {
   display: inline-block;
   position: relative;
-  color: #808080;
 }
 
 .hover-underline-animation:after {
@@ -20,10 +19,10 @@
   position: absolute;
   width: 100%;
   transform: scaleX(0);
-  height: 2px;
-  bottom: 0;
+  height: 1.5px;
+  bottom: -1px;
   left: 0;
-  background-color: #808080;
+  background-color: #171717;
   transform-origin: bottom right;
   transition: transform 0.25s ease-out;
 }
@@ -68,9 +67,7 @@
 
 @media (min-width: 1024px) {
   :root {
-    --desktop-sidebar-top: 1.9rem;
-    --desktop-sidebar-name-height: 1.75rem;
-    --desktop-gallery-top: calc(var(--desktop-sidebar-top) + var(--desktop-sidebar-name-height) + 6px);
+    --desktop-stage-top: 61px;
   }
 
   /* Fade slides are one stage wide. Percent offsets track resize before Swiper's observer runs. */
@@ -78,10 +75,3 @@
     transform: translateX(var(--gallery-slide-offset)) !important;
   }
 }
-
-@media (orientation: landscape) and (max-device-width: 1024px) and (max-width: 1023px) {
-  .sliderImage {
-    height: calc(90svh - 1rem) !important;
-  }
-}
-

@@ -5,11 +5,11 @@ import { handleNext, handlePrev } from "../../../utils/SliderUtils";
 
 const galleryControl = "relative inline-flex h-6 w-6 shrink-0 items-center justify-center p-0 text-neutral-600 transition-colors hover:text-black focus-visible:text-black disabled:cursor-default after:absolute after:-inset-2 after:content-['']";
 
-const counterText = "whitespace-nowrap text-[11px] leading-none tracking-wide text-neutral-600";
+const counterText = "whitespace-nowrap text-sm font-normal leading-none text-neutral-600";
 
 function Chevron({ next = false }) {
   return (
-    <svg aria-hidden="true" width="6" height="10" viewBox="0 0 6 10" fill="none" className="absolute left-0 translate-y-[7.5px] text-inherit">
+    <svg aria-hidden="true" width="8" height="13" viewBox="0 0 6 10" fill="none" className="absolute left-0 translate-y-[6px] text-inherit">
       <path
         d={next ? "M.625 1.125 5.375 5 .625 8.875" : "M5.375 1.125 .625 5 5.375 8.875"}
         stroke="currentColor"
@@ -24,7 +24,7 @@ function Chevron({ next = false }) {
 
 function GalleryViewIcon({ slider }) {
   return (
-    <svg aria-hidden="true" width="9" height="9" viewBox="0 0 10 10" fill="none" className="absolute right-0 translate-y-[7.5px] text-inherit">
+    <svg aria-hidden="true" width="12" height="12" viewBox="0 0 10 10" fill="none" className="absolute right-0 translate-y-[6px] text-inherit">
       <path
         d={slider
           ? "M.5 .5h3.25v3.25H.5z M6.25 .5h3.25v3.25H6.25z M.5 6.25h3.25v3.25H.5z M6.25 6.25h3.25v3.25H6.25z"
@@ -51,7 +51,7 @@ export default function GalleryControls({ swiperRef, slideCount, infoLabel }) {
           type="button"
           aria-expanded={info}
           onClick={() => setInfo(!info)}
-          className={`${infoColor} mb-3 inline-flex min-h-6 w-full items-center text-left text-[11px] leading-none underline decoration-neutral-300 underline-offset-4 transition-colors hover:decoration-black focus-visible:decoration-black`}
+          className={`${infoColor} mb-3 inline-flex min-h-6 w-full items-center text-left text-sm font-normal leading-none underline decoration-neutral-300 underline-offset-4 transition-colors hover:decoration-black focus-visible:decoration-black`}
         >
           {infoLabel}
         </button>
@@ -59,11 +59,11 @@ export default function GalleryControls({ swiperRef, slideCount, infoLabel }) {
       {/* Align the painted controls with the stage while keeping 24px buttons. */}
       <div className="flex items-center justify-between">
         <p className={`inline-flex select-none items-center gap-2.5 ${counterText}`}>
-          {/* Space the painted 6px chevron while retaining its 24px button. */}
+          {/* Space the painted 8px chevron while retaining its 24px button. */}
           <button
             type="button"
             aria-label="Previous slide"
-            className={`${galleryControl} -mr-[18px]`}
+            className={`${galleryControl} -mr-4`}
             disabled={!slider || slideCount < 2}
             onClick={() => handlePrev(swiperRef)}
           >
@@ -74,7 +74,7 @@ export default function GalleryControls({ swiperRef, slideCount, infoLabel }) {
               {widestCounter}
             </span>
             {/* Match the icons' optical offset while reserving space for both digits. */}
-            <span className="absolute inset-x-0 top-0 translate-x-[0.25px] translate-y-[9px] text-inherit">
+            <span className="absolute inset-x-0 top-0 translate-y-[7.5px] font-normal text-inherit">
               {`${currentSlide} of ${slideCount}`}
             </span>
           </span>

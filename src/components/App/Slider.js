@@ -11,8 +11,8 @@ import CustomNavigation from "./CustomNavigation";
 import { handleNext, handlePrev } from "../../../utils/SliderUtils";
 
 const slideWidths = [384, 640, 768, 960, 1280, 1600, 1920, 2200];
-// Desktop reserves 80px of shell padding, 192px for navigation, 64px of gutters and a 144px or 264px credit column.
-const slideSizes = "(min-width: 2000px) 1400px, (min-width: 1440px) calc(100vw - 600px), (min-width: 1024px) calc(100vw - 480px), 100vw";
+// Desktop reserves 80px of shell padding, 208px for navigation, 64px of gutters and a 144px credit column.
+const slideSizes = "(min-width: 2000px) 1504px, (min-width: 1024px) calc(100vw - 496px), 100vw";
 
 export default function Slider({ index: initialIndex = 0, images, swiperRef, grid }) {
   const { setImageNumber } = useGlobalStore();
@@ -63,13 +63,12 @@ export default function Slider({ index: initialIndex = 0, images, swiperRef, gri
         return (
           <SwiperSlide
             aria-hidden={!active}
-            className={`!flex !justify-center !w-full !h-full min-h-0 min-w-0 lg:!items-start ${grid ? "!items-center" : "!items-start"}`}
+            className={`!flex !justify-center !w-full !h-full min-h-0 min-w-0 ${grid ? "!items-center" : "!items-start"}`}
             style={{ "--gallery-slide-offset": `${index * -100}%` }}
             key={image._key ?? index}
           >
             <div
-              className={`relative !w-full min-h-0 min-w-0 justify-center items-center overflow-hidden p-2 lg:h-full lg:items-start ${grid ? "lg:px-7 lg:pt-[var(--desktop-gallery-top)] lg:pb-6" : "pt-3 lg:p-0"}`}
-              style={{ display: grid ? "flex" : undefined }}
+              className={`relative !w-full min-h-0 min-w-0 overflow-hidden p-2 ${grid ? "flex h-full items-center justify-center py-6 lg:px-7" : "pt-3 lg:flex lg:h-full lg:items-start lg:justify-center lg:p-0"}`}
             >
               {active && (
                 <CustomNavigation
@@ -79,7 +78,7 @@ export default function Slider({ index: initialIndex = 0, images, swiperRef, gri
               )}
               {imageProps && (
                 <img
-                  className={`sliderImage h-auto w-full object-contain lg:h-full lg:object-left-top ${grid ? "object-center" : "object-top max-lg:max-h-[calc(100cqh-1.25rem)]"}`}
+                  className={`sliderImage w-full object-contain ${grid ? "h-full object-center" : "h-auto object-top lg:h-full max-lg:max-h-[calc(100cqh-1.25rem)]"}`}
                   style={{ aspectRatio }}
                   {...imageProps}
                   alt={imageAlt(image)}

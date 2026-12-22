@@ -11,6 +11,9 @@ import { portableTextComponents } from "../../../utils/portableTextConfig";
 
 const App = ({ portfolioImages, projectData }) => {
   const swiperRef = useRef(null);
+  const hasInfo = projectData?.info?.some((block) =>
+    block.children?.some((span) => span.text?.trim())
+  ) || projectData?.links?.some((link) => link.url);
   const infoLabel = usePathname().startsWith("/commission/") ? "Commission info" : "Project info";
 
   const { slider, info, setInfo, setSlider } = useGlobalStore();
@@ -20,7 +23,7 @@ const App = ({ portfolioImages, projectData }) => {
   }, []);
 
   return (
-    <SiteFrame swiperRef={swiperRef} slideCount={portfolioImages?.length ?? 0} infoLabel={infoLabel}>
+    <SiteFrame swiperRef={swiperRef} slideCount={portfolioImages?.length ?? 0} infoLabel={hasInfo ? infoLabel : undefined}>
       {slider && portfolioImages && portfolioImages.length > 0 && (
         <SliderWrapper
           swiperRef={swiperRef}
@@ -33,7 +36,7 @@ const App = ({ portfolioImages, projectData }) => {
         </div>
       )}
       <AnimatePresence>
-        {info && projectData && (
+        {info && hasInfo && (
           <motion.div
             onClick={() => setInfo(false)}
             initial={{ opacity: 0 }}
@@ -51,7 +54,7 @@ const App = ({ portfolioImages, projectData }) => {
                     <a
                       key={index}
                       target="_blank"
-                      className="font-extrabold w-fit hover-underline-animation cursor-progress text-[#202020]"
+                      className="font-extrabold min-h-6 min-w-6 w-fit hover-underline-animation text-[#202020]"
                       href={link.url}
                     >
                       {link.title}

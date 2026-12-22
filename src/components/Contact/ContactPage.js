@@ -11,7 +11,7 @@ const contactTextComponents = {
     "public-contact-email": ({ value, children }) => (
       <a
         href={value.href}
-        className="!text-[#595959] decoration-neutral-400 underline-offset-4 transition-colors hover:!text-black hover:decoration-black focus-visible:!text-black"
+        className="inline-block min-h-6 min-w-6 !text-[#595959] decoration-neutral-400 underline-offset-4 transition-colors hover:!text-black hover:decoration-black focus-visible:!text-black"
       >
         {children}
       </a>
@@ -20,22 +20,25 @@ const contactTextComponents = {
 };
 
 const ContactPage = ({ contactData }) => {
+  const images = contactData?.images?.filter((image) => image?.asset) ?? [];
+
   return (
-    <div className="flex flex-col pb-5">
-      <div className="flex w-full flex-row gap-3 flex-wrap  ">
-        {contactData.images &&
-          contactData.images.map((img, index) => (
+    <div className="flex flex-col gap-10 pb-5">
+      {images.length > 0 && (
+        <div className="flex w-full flex-row flex-wrap gap-3 lg:order-last">
+          {images.map((img, index) => (
             <img
               key={index}
-              className="h-auto max-w-full lg:h-[200px] lg:w-auto"
+              className="h-auto max-w-full object-contain lg:max-h-[200px] lg:w-auto"
               {...responsiveImage(img, [240, 480, 768, 1100], "(min-width: 1024px) 320px, 100vw")}
               alt={imageAlt(img)}
               loading={index === 0 ? "eager" : "lazy"}
             />
           ))}
-      </div>
-      <div className="prose mt-20 max-w-[60ch] prose-p:!text-[#101010]">
-        <PortableText components={contactTextComponents} value={linkContactEmail(contactData.content)} />
+        </div>
+      )}
+      <div className="prose max-w-[60ch] prose-p:!text-[#101010]">
+        <PortableText components={contactTextComponents} value={linkContactEmail(contactData?.content ?? [])} />
       </div>
     </div>
   );
