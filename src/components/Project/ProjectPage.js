@@ -31,7 +31,7 @@ const App = ({ portfolioImages, projectData }) => {
         />
       )}
       {!slider && portfolioImages && portfolioImages.length > 0 && (
-        <div className="w-full p-5 lg:h-full lg:p-0 lg:[&>div]:max-h-full">
+        <div className="w-full h-full p-5 [&>div]:max-h-full lg:p-0">
           <GridImages portfolioImages={portfolioImages} />
         </div>
       )}

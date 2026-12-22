@@ -68,9 +68,9 @@ export default function Slider({ index: initialIndex = 0, images, swiperRef, gri
             key={image._key ?? index}
           >
             <div
-              className={`relative !w-full min-h-0 min-w-0 overflow-hidden p-2 ${grid ? "flex h-full items-center justify-center py-6 lg:px-7" : "pt-3 lg:flex lg:h-full lg:items-start lg:justify-center lg:p-0"}`}
+              className={`relative h-full !w-full min-h-0 min-w-0 overflow-hidden p-2 ${grid ? "flex items-center justify-center py-6 lg:px-7" : "pt-3 lg:flex lg:items-start lg:justify-center lg:p-0"}`}
             >
-              {active && (
+              {active && length > 1 && (
                 <CustomNavigation
                   onClickPrev={() => handlePrev(swiperRef)}
                   onClickNext={() => handleNext(swiperRef)}

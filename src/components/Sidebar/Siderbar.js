@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutGrid, Menu, Presentation, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import useGlobalStore from "../../../Store/Store";
 import { useNavigation } from "./NavigationProvider";
 
@@ -56,15 +56,14 @@ const mainLinks = [
   ["/biography", "Biography"],
 ];
 
-export default function Sidebar({ gallery = false, infoLabel, children }) {
+export default function Sidebar({ children }) {
   const { projects, commissions } = useNavigation();
   const pathname = usePathname().replace(/\/$/, "") || "/";
   const activeGroup = pathname.startsWith("/project/") ? "projects"
     : pathname.startsWith("/commission/") ? "commissions" : null;
   const [open, setOpen] = useState(false);
   const [expandedGroup, setExpandedGroup] = useState(activeGroup);
-  const { slider, setSlider, info, setInfo } = useGlobalStore();
-  const infoStyle = linkStyle(info);
+  const { setInfo } = useGlobalStore();
 
   useEffect(() => {
     setOpen(false);
@@ -78,17 +77,17 @@ export default function Sidebar({ gallery = false, infoLabel, children }) {
 
   return (
     <aside className="w-full whitespace-nowrap p-2 lg:relative lg:z-10 lg:flex lg:w-52 lg:shrink-0 lg:flex-col lg:p-0">
-      <div className="flex flex-row justify-between w-full lg:shrink-0">
+      <div className="flex w-full items-center justify-between lg:items-stretch lg:shrink-0">
         <Link
           href="/"
           className="hover-underline-animation min-h-6 whitespace-nowrap text-[19px] leading-tight tracking-[-0.02em]"
         >
-          <span className="font-semibold text-neutral-950">Inzajeano</span>{" "}
+          <span className="font-semibold text-neutral-700 lg:text-neutral-950">Inzajeano</span>{" "}
           <span className="font-normal text-neutral-700">Latif</span>
         </Link>
         <button
           type="button"
-          className="block lg:hidden"
+          className="inline-flex h-9 w-9 items-center justify-center lg:hidden"
           aria-label="Menu"
           aria-expanded={open}
           aria-controls="sidebar-navigation"
@@ -97,31 +96,9 @@ export default function Sidebar({ gallery = false, infoLabel, children }) {
           {open ? <X color="#595959" /> : <Menu color="#595959" />}
         </button>
       </div>
-      {gallery && (
-        <div className="mt-2 flex items-center gap-3 lg:hidden">
-          <button
-            type="button"
-            className="inline-flex h-6 w-6 items-center justify-center"
-            aria-label={slider ? "Show image grid" : "Show slideshow"}
-            onClick={() => setSlider(!slider)}
-          >
-            {slider ? <LayoutGrid size={20} color="#595959" /> : <Presentation size={20} color="#595959" />}
-          </button>
-          {infoLabel && (
-            <button
-              type="button"
-              onClick={() => setInfo(!info)}
-              aria-expanded={info}
-              className={`${infoStyle} min-h-6 min-w-6 text-sm underline transition-all cursor-pointer duration-500`}
-            >
-              {infoLabel}
-            </button>
-          )}
-        </div>
-      )}
       <div
         id="sidebar-navigation"
-        className={`${open ? "flex" : "hidden"} lg:flex flex-col h-full py-5 md:py-5 lg:h-auto lg:min-h-0 lg:overflow-y-auto lg:pt-[21.25px] lg:pb-6`}
+        className={`${open ? "flex" : "hidden"} lg:flex flex-col max-lg:max-h-[45svh] max-lg:overflow-y-auto py-5 md:py-5 lg:h-auto lg:min-h-0 lg:overflow-y-auto lg:pt-[21.25px] lg:pb-6`}
       >
         <nav className="flex flex-col space-y-1.5" aria-label="Main navigation">
           <Link
